@@ -1,0 +1,14 @@
+# Render Blueprint (optional): New + > Blueprint, pick this repo.
+services:
+  - type: web
+    name: nova-deploy-demo
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false   # paste your Neon/Supabase connection string in the dashboard
